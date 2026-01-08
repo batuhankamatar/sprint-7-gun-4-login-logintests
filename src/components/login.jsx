@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Success from './success'
 
 function Login() {
     const [email, setEmail] = useState("");
@@ -7,6 +8,8 @@ function Login() {
 
     const [emailError, setEmailError] = useState("");
     const [passwordError, setPasswordError] = useState("");
+
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
 
     const validateEmail = (inputEmail) => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -30,62 +33,66 @@ function Login() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        alert("Giriş yapılıyor, hoş geldiniz!");
+        setIsLoggedIn(true);
     }
 
     return (
         <>
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label htmlFor="email">E-mail</label>
-                    <input 
-                        type="email" 
-                        name="formEmail" 
-                        id="email" 
-                        value = {email} 
-                        onChange = {(e) => {
-                            const value = e.target.value;
-                            setEmail(value);
-                            validateEmail(value);
-                        }}
-                    />
-                    {emailError && <p style = {{color: 'red'}}>{emailError}</p>}
-                </div>
-                <div>
-                    <label htmlFor="password">Şifre</label>
-                    <input 
-                        type="password" 
-                        name="formPassword" 
-                        id="password" 
-                        value = {password} 
-                        onChange = {(e) => {
-                            const value = e.target.value;
-                            setPassword(value);
-                            validatePassword(value);
-                        }}
-                    />
-                    <small style={{display: 'block', color: 'gray'}}>
-                        En az 8 karakter, bir büyük, bir küçük harf ve bir rakam kullanın.
-                    </small>
-                    {passwordError && <p style={{color: 'red'}}>{passwordError}</p>}
-                </div>
-                <div>
-                    <input 
-                        type="checkbox" 
-                        id="terms" 
-                        checked = {terms}    
-                        onChange = {(e) => setTerms(e.target.checked)}
-                    />
-                    <label htmlFor="terms">Okudum, anladım.</label>
-                </div>
+            {isLoggedIn ? (
+                <Success />
+            ) : (
+                <form onSubmit={handleSubmit}>
+                    <div>
+                        <label htmlFor="email">E-mail</label>
+                        <input 
+                            type="email" 
+                            name="formEmail" 
+                            id="email" 
+                            value = {email} 
+                            onChange = {(e) => {
+                                const value = e.target.value;
+                                setEmail(value);
+                                validateEmail(value);
+                            }}
+                        />
+                        {emailError && <p style = {{color: 'red'}}>{emailError}</p>}
+                    </div>
+                    <div>
+                        <label htmlFor="password">Şifre</label>
+                        <input 
+                            type="password" 
+                            name="formPassword" 
+                            id="password" 
+                            value = {password} 
+                            onChange = {(e) => {
+                                const value = e.target.value;
+                                setPassword(value);
+                                validatePassword(value);
+                            }}
+                        />
+                        <small style={{display: 'block', color: 'gray'}}>
+                            En az 8 karakter, bir büyük, bir küçük harf ve bir rakam kullanın.
+                        </small>
+                        {passwordError && <p style={{color: 'red'}}>{passwordError}</p>}
+                    </div>
+                    <div>
+                        <input 
+                            type="checkbox" 
+                            id="terms" 
+                            checked = {terms}    
+                            onChange = {(e) => setTerms(e.target.checked)}
+                        />
+                        <label htmlFor="terms">Okudum, anladım.</label>
+                    </div>
 
-                <button 
-                    type="submit"
-                    disabled = {emailError !== "" || passwordError !== "" || terms === false || email === "" || password === ""}
-                >
-                    Giriş yap
-                </button>
-            </form>
+                    <button 
+                        type="submit"
+                        disabled = {emailError !== "" || passwordError !== "" || terms === false || email === "" || password === ""}
+                    >
+                        Giriş yap
+                    </button>
+                </form>
+            )}
         </>
     )
 }
