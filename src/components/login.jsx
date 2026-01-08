@@ -64,7 +64,7 @@ function Login() {
                             name="formPassword" 
                             id="password" 
                             value = {password} 
-                            onChange = {(e) => {
+                            onChange = {(e) => { 
                                 const value = e.target.value;
                                 setPassword(value);
                                 validatePassword(value);
